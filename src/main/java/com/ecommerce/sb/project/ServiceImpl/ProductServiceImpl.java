@@ -40,7 +40,6 @@ public class ProductServiceImpl implements ProductService {
         Category categoryById = cateroryRepository.findById(categoryId)
                 .orElseThrow(() ->
                         new ResourceNotFoundexception("Category", "CategoryId", categoryId));
-
         product.setImage("default.png");
         product.setCategory(categoryById);
         double specialPrice = product.getPrice() - ((product.getDiscount() * 0.01) * product.getPrice());
@@ -50,7 +49,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    @Cacheable
+    @Cacheable(value = "products")
     public ProductResponse getAllProducts() {
         List<Product> listOfProducts = productRepository.findAll();
         List<ProductDTO> productDTOS = listOfProducts.stream()
